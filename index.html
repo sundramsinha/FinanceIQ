@@ -1,0 +1,3584 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"
+    />
+    <meta name="theme-color" content="#0a3d2e" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="FinanceIQ" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>FinanceIQ — India Markets Quiz</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --g: #16a369;
+        --gd: #0a3d2e;
+        --gm: #0f5c42;
+        --gl: #e8f7f1;
+        --g2: #7dd3b0;
+        --am: #d97706;
+        --al: #fef3c7;
+        --rd: #dc2626;
+        --rl: #fee2e2;
+        --bl: #2563eb;
+        --bll: #eff6ff;
+        --pu: #7c3aed;
+        --pul: #f5f3ff;
+        --bg: #f1f5f3;
+        --card: #ffffff;
+        --bdr: rgba(0, 0, 0, 0.07);
+        --t1: #0f1a16;
+        --t2: #4b5563;
+        --t3: #9ca3af;
+        --r: 16px;
+        --rs: 12px;
+        --sb: env(safe-area-inset-bottom, 0px);
+        --font: "Inter", system-ui, -apple-system, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a0f0d;
+          --card: #111a16;
+          --bdr: rgba(255, 255, 255, 0.08);
+          --t1: #f0faf5;
+          --t2: #9ca3af;
+          --t3: #4b5563;
+          --gl: #0d2e1f;
+          --al: #1c1500;
+          --rl: #1c0a0a;
+          --bll: #0c1733;
+          --pul: #160c33;
+        }
+      }
+      html,
+      body,
+      #root {
+        height: 100%;
+        width: 100%;
+      }
+      body {
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--t1);
+        -webkit-font-smoothing: antialiased;
+        overflow: hidden;
+        font-size: 14px;
+      }
+      #root {
+        display: flex;
+        flex-direction: column;
+        max-width: 430px;
+        margin: 0 auto;
+        height: 100dvh;
+        position: relative;
+        background: var(--bg);
+      }
+      #shell {
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+      }
+      #shell::-webkit-scrollbar {
+        display: none;
+      }
+      #nav {
+        display: flex;
+        background: var(--card);
+        border-top: 1px solid var(--bdr);
+        padding: 6px 0;
+        padding-bottom: calc(6px + var(--sb));
+        flex-shrink: 0;
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+      }
+      .nb {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--t3);
+        font-size: 10px;
+        font-family: var(--font);
+        font-weight: 600;
+        padding: 4px 0;
+        transition: color 0.2s;
+        letter-spacing: 0.02em;
+      }
+      .nb.on {
+        color: var(--g);
+      }
+      .nb .ico {
+        width: 24px;
+        height: 24px;
+        transition: filter 0.2s;
+      }
+      .nb.on .ico {
+        filter: invert(52%) sepia(60%) saturate(500%) hue-rotate(115deg)
+          brightness(95%);
+      }
+      .scr {
+        display: none;
+        min-height: 100%;
+      }
+      .scr.on {
+        display: block;
+      }
+      /* HOME */
+      #s-home {
+        padding: 0 0 1rem;
+      }
+      .home-top {
+        padding: 1.3rem 1.1rem 0.8rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .home-top .greet {
+        font-size: 12px;
+        color: var(--t3);
+        font-weight: 500;
+        margin-bottom: 3px;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+      .home-top h1 {
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--t1);
+        letter-spacing: -0.5px;
+      }
+      .avatar-ring {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: var(--gl);
+        border: 2.5px solid var(--g);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .hero-card {
+        margin: 0 1rem 1rem;
+        border-radius: 22px;
+        background: linear-gradient(
+          135deg,
+          var(--gd) 0%,
+          var(--gm) 60%,
+          #1a5c40 100%
+        );
+        padding: 1.4rem 1.4rem 1.3rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-card::before {
+        content: "";
+        position: absolute;
+        right: -24px;
+        top: -24px;
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+      }
+      .hero-card::after {
+        content: "";
+        position: absolute;
+        right: 24px;
+        bottom: -28px;
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .hero-tag {
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--g2);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 7px;
+      }
+      .hero-card h2 {
+        font-size: 21px;
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 5px;
+        letter-spacing: -0.3px;
+      }
+      .hero-card p {
+        font-size: 12px;
+        color: var(--g2);
+        margin-bottom: 1.1rem;
+        line-height: 1.6;
+      }
+      .hero-meta {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 1.2rem;
+      }
+      .hero-stat {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .hero-stat .ico {
+        width: 14px;
+        height: 14px;
+        opacity: 0.8;
+        filter: brightness(10);
+      }
+      .hero-stat span {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.85);
+        font-weight: 500;
+      }
+      .btn-hero {
+        background: #fff;
+        border: none;
+        border-radius: 12px;
+        padding: 11px 24px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--gd);
+        cursor: pointer;
+        font-family: var(--font);
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        transition: transform 0.15s;
+      }
+      .btn-hero:active {
+        transform: scale(0.97);
+      }
+      .btn-hero .ico {
+        width: 16px;
+        height: 16px;
+      }
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin: 0 1rem 1rem;
+      }
+      .st {
+        background: var(--card);
+        border-radius: 14px;
+        border: 1px solid var(--bdr);
+        padding: 14px 8px;
+        text-align: center;
+      }
+      .st .si {
+        width: 22px;
+        height: 22px;
+        margin: 0 auto 6px;
+        display: block;
+      }
+      .st .v {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--t1);
+        letter-spacing: -0.5px;
+      }
+      .st .l {
+        font-size: 10px;
+        color: var(--t3);
+        margin-top: 2px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .sh {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--t3);
+        padding: 0 1rem;
+        margin-bottom: 9px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .act-list {
+        padding: 0 1rem;
+        margin-bottom: 1rem;
+      }
+      .act-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--card);
+        border-radius: 14px;
+        border: 1px solid var(--bdr);
+        padding: 12px 14px;
+        margin-bottom: 8px;
+      }
+      .act-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .act-icon .ico {
+        width: 22px;
+        height: 22px;
+      }
+      .act-info {
+        flex: 1;
+      }
+      .act-info p {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--t1);
+        margin-bottom: 2px;
+      }
+      .act-info span {
+        font-size: 11px;
+        color: var(--t3);
+        font-weight: 500;
+      }
+      .act-score {
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--g);
+      }
+      .cat-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 0 1rem 1rem;
+      }
+      .cat-chip {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 14px;
+        border-radius: 14px;
+        font-size: 13px;
+        font-weight: 600;
+        border: 1px solid transparent;
+        transition: transform 0.15s;
+        cursor: pointer;
+      }
+      .cat-chip:active {
+        transform: scale(0.98);
+      }
+      .cat-chip .ico {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+      }
+      .cat-chip .cat-label {
+        flex: 1;
+      }
+      .cat-chip .cat-count {
+        font-size: 10px;
+        font-weight: 700;
+        opacity: 0.6;
+      }
+      /* PLAY */
+      #s-play {
+        padding: 0 0 1rem;
+      }
+      .play-top {
+        padding: 1.3rem 1.1rem 0.8rem;
+      }
+      .play-top h2 {
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--t1);
+        letter-spacing: -0.5px;
+        margin-bottom: 3px;
+      }
+      .play-top p {
+        font-size: 13px;
+        color: var(--t3);
+        font-weight: 500;
+      }
+      .mode-list {
+        padding: 0 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 1.2rem;
+      }
+      .mode-card {
+        background: var(--card);
+        border-radius: 18px;
+        border: 1.5px solid var(--bdr);
+        padding: 1.1rem;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        cursor: pointer;
+        transition: transform 0.15s;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mode-card:active {
+        transform: scale(0.98);
+      }
+      .mode-card.hot {
+        border-color: var(--g);
+        background: var(--gl);
+      }
+      .mode-ico {
+        width: 50px;
+        height: 50px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .mode-ico .ico {
+        width: 28px;
+        height: 28px;
+      }
+      .mode-info {
+        flex: 1;
+      }
+      .mode-info h3 {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--t1);
+        margin-bottom: 3px;
+        letter-spacing: -0.2px;
+      }
+      .mode-info p {
+        font-size: 12px;
+        color: var(--t2);
+        line-height: 1.4;
+      }
+      .mode-tag {
+        font-size: 10px;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 20px;
+        margin-top: 6px;
+        display: inline-block;
+        letter-spacing: 0.03em;
+      }
+      .mode-arr {
+        font-size: 22px;
+        color: var(--t3);
+        flex-shrink: 0;
+        font-weight: 300;
+      }
+      .mode-card.hot .mode-arr {
+        color: var(--g);
+      }
+      .how-card {
+        margin: 0 1rem;
+        background: var(--card);
+        border-radius: 18px;
+        border: 1px solid var(--bdr);
+        padding: 1.1rem 1.2rem;
+      }
+      .how-row {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        margin-bottom: 12px;
+      }
+      .how-row:last-child {
+        margin-bottom: 0;
+      }
+      .how-ico {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .how-ico .ico {
+        width: 20px;
+        height: 20px;
+      }
+      .how-info h4 {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--t1);
+        margin-bottom: 2px;
+      }
+      .how-info p {
+        font-size: 12px;
+        color: var(--t3);
+        line-height: 1.4;
+      }
+      /* GAME */
+      #s-game {
+        position: relative;
+        padding: 1.1rem 1rem 1rem;
+        display: none;
+        flex-direction: column;
+        min-height: 100%;
+      }
+      #s-game.on {
+        display: flex;
+      }
+      .game-load {
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 1.5rem;
+        text-align: center;
+        background: color-mix(in srgb, var(--bg) 92%, transparent);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+      .game-load.on {
+        display: flex;
+      }
+      .game-load .spinner {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 3px solid var(--bdr);
+        border-top-color: var(--g);
+        animation: gspin 0.75s linear infinite;
+      }
+      @keyframes gspin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .game-load p {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--t1);
+        max-width: 260px;
+        line-height: 1.45;
+      }
+      .game-load .sub {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--t2);
+        max-width: 280px;
+      }
+      .game-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.7rem;
+      }
+      .score-pill {
+        background: var(--gl);
+        border: 1.5px solid var(--g);
+        border-radius: 20px;
+        padding: 5px 14px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .score-pill .ico {
+        width: 14px;
+        height: 14px;
+      }
+      .score-pill span {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--gd);
+      }
+      .timer-ring {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 800;
+        border: 2.5px solid var(--g);
+        color: var(--g);
+        transition:
+          border-color 0.4s,
+          color 0.4s;
+        flex-shrink: 0;
+        font-variant-numeric: tabular-nums;
+      }
+      .pbar-wrap {
+        height: 5px;
+        background: var(--bdr);
+        border-radius: 3px;
+        overflow: hidden;
+        margin-bottom: 0.85rem;
+      }
+      .pbar-fill {
+        height: 100%;
+        background: var(--g);
+        border-radius: 3px;
+        transition: width 0.4s;
+      }
+      .qdots {
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap;
+        margin-bottom: 0.85rem;
+      }
+      .qdot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--bdr);
+        transition: background 0.3s;
+      }
+      .qdot.c {
+        background: var(--g);
+      }
+      .qdot.w {
+        background: var(--rd);
+      }
+      .qdot.s {
+        background: var(--am);
+      }
+      .qdot.cur {
+        background: var(--g);
+        opacity: 0.35;
+      }
+      .cat-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 5px 12px;
+        border-radius: 20px;
+        margin-bottom: 0.65rem;
+        letter-spacing: 0.02em;
+      }
+      .cat-tag .ico {
+        width: 12px;
+        height: 12px;
+      }
+      .diff-tag {
+        font-size: 11px;
+        font-weight: 700;
+        margin-left: 8px;
+        letter-spacing: 0.03em;
+      }
+      .q-card {
+        background: var(--card);
+        border-radius: 18px;
+        border: 1px solid var(--bdr);
+        padding: 1.2rem 1.3rem;
+        margin-bottom: 0.9rem;
+      }
+      .q-text {
+        font-size: 16px;
+        line-height: 1.7;
+        color: var(--t1);
+        font-weight: 500;
+      }
+      .opt {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--card);
+        border: 1.5px solid var(--bdr);
+        border-radius: 14px;
+        padding: 12px 14px;
+        font-size: 14px;
+        color: var(--t1);
+        cursor: pointer;
+        text-align: left;
+        width: 100%;
+        font-family: var(--font);
+        font-weight: 500;
+        transition: all 0.18s;
+        margin-bottom: 8px;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .opt:active:not(:disabled) {
+        transform: scale(0.99);
+        background: var(--bg);
+      }
+      .opt:disabled {
+        cursor: default;
+      }
+      .opt-lbl {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        background: var(--bg);
+        color: var(--t2);
+        font-size: 12px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: all 0.2s;
+        font-family: var(--font);
+      }
+      .opt.oc {
+        background: var(--gl);
+        border-color: var(--g);
+        color: var(--gd);
+      }
+      .opt.oc .opt-lbl {
+        background: var(--g);
+        color: #fff;
+      }
+      .opt.ow {
+        background: var(--rl);
+        border-color: var(--rd);
+        color: #7f1d1d;
+      }
+      .opt.ow .opt-lbl {
+        background: var(--rd);
+        color: #fff;
+      }
+      .opt.oh {
+        opacity: 0.2;
+        pointer-events: none;
+      }
+      .lls {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 0.75rem;
+      }
+      .ll {
+        flex: 1;
+        padding: 10px 0;
+        background: var(--card);
+        border: 1.5px solid var(--bdr);
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--g);
+        cursor: pointer;
+        font-family: var(--font);
+        transition: all 0.15s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        letter-spacing: 0.02em;
+      }
+      .ll .ico {
+        width: 14px;
+        height: 14px;
+      }
+      .ll:disabled {
+        color: var(--t3);
+        opacity: 0.3;
+        cursor: default;
+      }
+      .ll:active:not(:disabled) {
+        background: var(--gl);
+        border-color: var(--g);
+      }
+      .fb {
+        padding: 11px 14px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 600;
+        min-height: 44px;
+        transition: all 0.25s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .fb.fc {
+        background: var(--gl);
+        color: var(--gd);
+      }
+      .fb.fw {
+        background: var(--rl);
+        color: #7f1d1d;
+      }
+      .fb.fh {
+        background: var(--al);
+        color: #78350f;
+      }
+      .streak-pill {
+        background: var(--al);
+        color: #78350f;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      /* RESULT */
+      #s-result {
+        padding: 1.2rem 1rem 1.5rem;
+        display: none;
+      }
+      #s-result.on {
+        display: block;
+      }
+      .res-hero {
+        border-radius: 22px;
+        padding: 1.6rem;
+        text-align: center;
+        margin-bottom: 1.1rem;
+      }
+      .res-hero .trophy {
+        font-size: 52px;
+        margin-bottom: 10px;
+        display: block;
+      }
+      .res-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 1rem;
+      }
+      .res-card {
+        background: var(--card);
+        border-radius: 14px;
+        border: 1px solid var(--bdr);
+        text-align: center;
+        padding: 1rem;
+      }
+      .res-card .rv {
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--t1);
+        margin-bottom: 4px;
+        letter-spacing: -0.5px;
+      }
+      .res-card .rl {
+        font-size: 10px;
+        color: var(--t3);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      /* LEADERBOARD */
+      #s-lb {
+        padding: 1.3rem 1rem 1rem;
+      }
+      .lb-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 1rem;
+      }
+      .lb-header .ico {
+        width: 30px;
+        height: 30px;
+      }
+      .lb-header h2 {
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--t1);
+        letter-spacing: -0.4px;
+      }
+      .podium {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 1.3rem;
+      }
+      .pod-col {
+        flex: 1;
+        text-align: center;
+      }
+      .pod-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        margin: 0 auto 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 700;
+        border: 2px solid transparent;
+      }
+      .pod-name {
+        font-size: 11px;
+        color: var(--t3);
+        margin-bottom: 3px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-weight: 600;
+      }
+      .pod-score {
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--t1);
+        margin-bottom: 5px;
+      }
+      .pod-bar {
+        border-radius: 12px 12px 0 0;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 10px;
+        font-size: 24px;
+        border: 1px solid var(--bdr);
+      }
+      .lb-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 12px;
+        border-radius: 14px;
+        margin-bottom: 6px;
+      }
+      .lb-row.you {
+        background: var(--gl);
+        border: 1.5px solid var(--g);
+      }
+      .lb-rank {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        background: var(--bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--t2);
+        flex-shrink: 0;
+      }
+      .lb-rank.you {
+        background: var(--g);
+        color: #fff;
+      }
+      .lb-info {
+        flex: 1;
+      }
+      .lb-name {
+        font-size: 14px;
+        color: var(--t1);
+        font-weight: 600;
+      }
+      .lb-acc {
+        font-size: 11px;
+        color: var(--t3);
+        font-weight: 500;
+      }
+      .lb-pts {
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--t1);
+      }
+      /* PROFILE */
+      #s-profile {
+        padding: 0 1rem 1.5rem;
+      }
+      .profile-top {
+        background: linear-gradient(135deg, var(--gd), var(--gm));
+        border-radius: 22px;
+        padding: 1.5rem;
+        text-align: center;
+        margin-bottom: 1rem;
+        position: relative;
+        overflow: hidden;
+        margin-top: 1.3rem;
+      }
+      .profile-top::after {
+        content: "";
+        position: absolute;
+        right: -20px;
+        bottom: -20px;
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .big-avatar {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.15);
+        border: 2.5px solid rgba(255, 255, 255, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 10px;
+      }
+      .big-avatar .ico {
+        width: 40px;
+        height: 40px;
+        filter: brightness(10);
+      }
+      .profile-name {
+        font-size: 18px;
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 6px;
+        letter-spacing: -0.3px;
+      }
+      .grade-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 5px 14px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .p-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 1rem;
+      }
+      .p-card {
+        background: var(--card);
+        border-radius: 14px;
+        border: 1px solid var(--bdr);
+        text-align: center;
+        padding: 1rem;
+      }
+      .p-card .pv {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--t1);
+        margin-bottom: 3px;
+        letter-spacing: -0.4px;
+      }
+      .p-card .pl {
+        font-size: 10px;
+        color: var(--t3);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .p-card .pi {
+        width: 22px;
+        height: 22px;
+        margin: 0 auto 6px;
+        display: block;
+      }
+      .prog-row {
+        margin-bottom: 12px;
+      }
+      .prog-labels {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 5px;
+        align-items: center;
+      }
+      .prog-bar {
+        height: 6px;
+        background: var(--bdr);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .prog-fill {
+        height: 100%;
+        border-radius: 4px;
+      }
+      /* SHARE */
+      #s-share {
+        padding: 1.25rem 1rem 1.5rem;
+        display: none;
+      }
+      #s-share.on {
+        display: block;
+      }
+      .name-editor {
+        background: var(--card);
+        border: 1.5px solid var(--bdr);
+        border-radius: 14px;
+        padding: 12px 16px;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: border-color 0.2s;
+      }
+      .name-editor.editing {
+        border-color: var(--g);
+      }
+      .ne-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--gl);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+      .ne-label {
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--t3);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-bottom: 3px;
+      }
+      .ne-name {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--t1);
+      }
+      .ne-input {
+        width: 100%;
+        border: none;
+        outline: none;
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--t1);
+        font-family: var(--font);
+        background: transparent;
+        display: none;
+      }
+      .share-chips {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+      }
+      .share-chip {
+        border-radius: 10px;
+        padding: 7px 14px;
+      }
+      .share-chip .sc-l {
+        font-size: 10px;
+        font-weight: 700;
+        opacity: 0.7;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 2px;
+      }
+      .share-chip .sc-v {
+        font-size: 14px;
+        font-weight: 800;
+      }
+      /* SHARED */
+      .card {
+        background: var(--card);
+        border-radius: var(--r);
+        border: 1px solid var(--bdr);
+        padding: 1.1rem 1.2rem;
+      }
+      .btn-p {
+        background: var(--gd);
+        border: none;
+        border-radius: 14px;
+        padding: 14px;
+        font-size: 15px;
+        font-weight: 700;
+        color: #fff;
+        cursor: pointer;
+        width: 100%;
+        font-family: var(--font);
+        transition: opacity 0.15s;
+        margin-bottom: 8px;
+        letter-spacing: -0.1px;
+      }
+      .btn-p:active {
+        opacity: 0.85;
+      }
+      .btn-s {
+        background: var(--card);
+        border: 1.5px solid var(--bdr);
+        border-radius: 14px;
+        padding: 14px;
+        font-size: 14px;
+        color: var(--t2);
+        cursor: pointer;
+        width: 100%;
+        font-family: var(--font);
+        font-weight: 600;
+      }
+      .btn-s:active {
+        background: var(--bg);
+      }
+      .btn-row {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+      .btn-row .btn-p {
+        margin-bottom: 0;
+      }
+      .btn-row .btn-s {
+        margin-bottom: 0;
+      }
+      /* INSTALL BANNER */
+      #ibanner {
+        display: none;
+        position: fixed;
+        bottom: calc(68px + var(--sb));
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(100% - 2rem);
+        max-width: 400px;
+        background: var(--gd);
+        color: #fff;
+        border-radius: 16px;
+        padding: 13px 16px;
+        align-items: flex-start;
+        gap: 10px;
+        z-index: 200;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+      }
+      #ibanner.on {
+        display: flex;
+      }
+      #ibanner .ititle {
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 3px;
+      }
+      #ibanner .imsg {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.75);
+        line-height: 1.5;
+      }
+      #iclose {
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 20px;
+        cursor: pointer;
+        padding: 0;
+        flex-shrink: 0;
+        line-height: 1;
+        align-self: center;
+      }
+    </style>
+  </head>
+  <body>
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol
+          id="ic-home"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </symbol>
+        <symbol
+          id="ic-play"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <polygon
+            points="10 8 16 12 10 16 10 8"
+            fill="currentColor"
+            stroke="none"
+          />
+        </symbol>
+        <symbol
+          id="ic-trophy"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M6 9H4a2 2 0 01-2-2V5h4M18 9h2a2 2 0 002-2V5h-4" />
+          <path d="M6 5h12v7a6 6 0 01-12 0V5z" />
+          <path d="M12 18v3m-4 0h8" />
+        </symbol>
+        <symbol
+          id="ic-user"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </symbol>
+        <symbol
+          id="ic-share"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8" />
+          <polyline points="16 6 12 2 8 6" />
+          <line x1="12" y1="2" x2="12" y2="15" />
+        </symbol>
+        <symbol
+          id="ic-chart"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+        </symbol>
+        <symbol
+          id="ic-star"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          stroke="none"
+        >
+          <polygon
+            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+          />
+        </symbol>
+        <symbol
+          id="ic-fire"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M12 2c0 0-4 4-4 9a4 4 0 008 0c0-2-1-4-1-4s-1 3-3 3-2-2-2-2 2-1 2-6z"
+          />
+        </symbol>
+        <symbol
+          id="ic-game"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect x="2" y="6" width="20" height="12" rx="3" />
+          <path d="M6 12h4M8 10v4M15 11h.01M17 13h.01" />
+        </symbol>
+        <symbol
+          id="ic-bolt"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </symbol>
+        <symbol
+          id="ic-target"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <circle cx="12" cy="12" r="6" />
+          <circle cx="12" cy="12" r="2" fill="currentColor" />
+        </symbol>
+        <symbol
+          id="ic-dumbbell"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M6.5 6.5h11M6.5 17.5h11M4 8.5v7M20 8.5v7M2 10v4M22 10v4" />
+        </symbol>
+        <symbol
+          id="ic-timer"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="13" r="8" />
+          <path d="M12 9v4l3 3M9 3h6M12 3v2" />
+        </symbol>
+        <symbol
+          id="ic-life"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <circle cx="12" cy="12" r="4" />
+          <line x1="12" y1="2" x2="12" y2="8" />
+          <line x1="12" y1="16" x2="12" y2="22" />
+          <line x1="2" y1="12" x2="8" y2="12" />
+          <line x1="16" y1="12" x2="22" y2="12" />
+        </symbol>
+        <symbol
+          id="ic-cut"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="6" cy="6" r="3" />
+          <circle cx="6" cy="18" r="3" />
+          <line x1="20" y1="4" x2="8.12" y2="15.88" />
+          <line x1="14.47" y1="14.48" x2="20" y2="20" />
+          <line x1="8.12" y1="8.12" x2="12" y2="12" />
+        </symbol>
+        <symbol
+          id="ic-bulb"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="9" y1="18" x2="15" y2="18" />
+          <line x1="10" y1="22" x2="14" y2="22" />
+          <path d="M12 2a7 7 0 017 7c0 2.5-1.3 4.7-3.3 6H8.3A7 7 0 0112 2z" />
+        </symbol>
+        <symbol
+          id="ic-skip"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polygon points="5 4 15 12 5 20 5 4" />
+          <line x1="19" y1="5" x2="19" y2="19" />
+        </symbol>
+        <symbol
+          id="ic-fund"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="23 4 23 10 17 10" />
+          <path d="M20.49 15a9 9 0 11-2.12-9.36L23 10" />
+        </symbol>
+        <symbol
+          id="ic-scale"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="12" y1="3" x2="12" y2="21" />
+          <path d="M3 6l9-3 9 3" />
+          <path d="M3 6l4.5 9a4.5 4.5 0 009 0L21 6" />
+          <line x1="6" y1="21" x2="18" y2="21" />
+        </symbol>
+        <symbol
+          id="ic-calendar"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+          <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" />
+        </symbol>
+        <symbol
+          id="ic-trend"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+          <polyline points="17 6 23 6 23 12" />
+        </symbol>
+        <symbol
+          id="ic-tax"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="9" y1="13" x2="15" y2="13" />
+          <line x1="9" y1="17" x2="15" y2="17" />
+          <line x1="9" y1="9" x2="10" y2="9" />
+        </symbol>
+        <symbol
+          id="ic-building"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <path d="M3 9h18M3 15h18M9 9v12M15 9v12" />
+        </symbol>
+        <symbol
+          id="ic-variation"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect x="3" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="14" width="7" height="7" rx="1" />
+          <rect x="3" y="14" width="7" height="7" rx="1" />
+        </symbol>
+        <symbol
+          id="ic-bank"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="3" y1="22" x2="21" y2="22" />
+          <line x1="6" y1="18" x2="6" y2="11" />
+          <line x1="10" y1="18" x2="10" y2="11" />
+          <line x1="14" y1="18" x2="14" y2="11" />
+          <line x1="18" y1="18" x2="18" y2="11" />
+          <polygon points="12 2 20 7 4 7 12 2" />
+        </symbol>
+        <symbol
+          id="ic-invest"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="12" y1="20" x2="12" y2="10" />
+          <line x1="18" y1="20" x2="18" y2="4" />
+          <line x1="6" y1="20" x2="6" y2="16" />
+          <polyline points="3 7 7 3 11 7" />
+          <line x1="7" y1="3" x2="7" y2="12" />
+        </symbol>
+        <symbol
+          id="ic-medal"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="15" r="7" />
+          <path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12" />
+          <path d="M15 6.5V3H9v3.5L12 8z" />
+        </symbol>
+        <symbol
+          id="ic-check"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M9 11l3 3L22 4" />
+          <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+        </symbol>
+        <symbol
+          id="ic-tags"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"
+          />
+          <line x1="7" y1="7" x2="7.01" y2="7" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div id="root">
+      <div id="shell">
+        <!-- HOME -->
+        <div class="scr on" id="s-home">
+          <div class="home-top">
+            <div>
+              <div class="greet">Welcome back</div>
+              <h1>FinanceIQ 📊</h1>
+            </div>
+            <div class="avatar-ring">
+              <svg
+                class="ico"
+                style="width: 26px; height: 26px; color: var(--g)"
+              >
+                <use href="#ic-user" />
+              </svg>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-tag">🏆 Daily Challenge</div>
+            <h2>Beat Your Best Score!</h2>
+            <p>
+              Master India's stock markets, mutual funds &amp; sectoral indices
+            </p>
+            <div class="hero-meta">
+              <div class="hero-stat">
+                <svg class="ico" style="width: 14px; height: 14px; color: #fff">
+                  <use href="#ic-star" /></svg
+                ><span>Best: <strong id="hbest">0</strong> pts</span>
+              </div>
+              <div class="hero-stat">
+                <svg class="ico" style="width: 14px; height: 14px; color: #fff">
+                  <use href="#ic-game" /></svg
+                ><span><span id="hgames">0</span> games</span>
+              </div>
+            </div>
+            <button class="btn-hero" onclick="startGame(15)">
+              <svg class="ico" style="color: var(--gd)">
+                <use href="#ic-play" /></svg
+              >Play Now
+            </button>
+          </div>
+          <div class="stats-row">
+            <div class="st">
+              <svg class="si" style="color: var(--g)">
+                <use href="#ic-game" />
+              </svg>
+              <div class="v" id="h-games">0</div>
+              <div class="l">Games</div>
+            </div>
+            <div class="st">
+              <svg class="si" style="color: #d97706">
+                <use href="#ic-trophy" />
+              </svg>
+              <div class="v" id="h-best">0</div>
+              <div class="l">Best</div>
+            </div>
+            <div class="st">
+              <svg class="si" style="color: #dc2626">
+                <use href="#ic-fire" />
+              </svg>
+              <div class="v" id="h-streak">0x</div>
+              <div class="l">Streak</div>
+            </div>
+          </div>
+          <div class="sh">Recent Activity</div>
+          <div class="act-list">
+            <div class="act-row">
+              <div class="act-icon" style="background: var(--gl)">
+                <svg class="ico" style="color: var(--g)">
+                  <use href="#ic-trophy" />
+                </svg>
+              </div>
+              <div class="act-info">
+                <p>Standard Game</p>
+                <span>15 Qs · 87% accuracy</span>
+              </div>
+              <div class="act-score">1840</div>
+            </div>
+            <div class="act-row">
+              <div class="act-icon" style="background: var(--al)">
+                <svg class="ico" style="color: var(--am)">
+                  <use href="#ic-chart" />
+                </svg>
+              </div>
+              <div class="act-info">
+                <p>Quick Fire</p>
+                <span>10 Qs · 70% accuracy</span>
+              </div>
+              <div class="act-score">1120</div>
+            </div>
+            <div class="act-row">
+              <div class="act-icon" style="background: var(--bll)">
+                <svg class="ico" style="color: var(--bl)">
+                  <use href="#ic-medal" />
+                </svg>
+              </div>
+              <div class="act-info">
+                <p>Marathon</p>
+                <span>20 Qs · 65% accuracy</span>
+              </div>
+              <div class="act-score">1560</div>
+            </div>
+          </div>
+          <div class="sh">Question Categories</div>
+          <div class="cat-grid" id="home-cats"></div>
+        </div>
+
+        <!-- PLAY -->
+        <div class="scr" id="s-play">
+          <div class="play-top">
+            <h2>Choose Mode</h2>
+            <p>Pick a game mode and start playing</p>
+          </div>
+          <div class="mode-list">
+            <div class="mode-card" onclick="startGame(10)">
+              <div class="mode-ico" style="background: var(--gl)">
+                <svg class="ico" style="color: var(--g)">
+                  <use href="#ic-bolt" />
+                </svg>
+              </div>
+              <div class="mode-info">
+                <h3>Quick Fire</h3>
+                <p>10 questions · Fast paced · Perfect for a quick break</p>
+                <span
+                  class="mode-tag"
+                  style="background: var(--gl); color: var(--gd)"
+                  >~3 mins</span
+                >
+              </div>
+              <span class="mode-arr">›</span>
+            </div>
+            <div class="mode-card hot" onclick="startGame(15)">
+              <div class="mode-ico" style="background: #bbf7d0">
+                <svg class="ico" style="color: var(--gd)">
+                  <use href="#ic-target" />
+                </svg>
+              </div>
+              <div class="mode-info">
+                <h3>Standard</h3>
+                <p>15 questions · Balanced mix · Most popular mode</p>
+                <span class="mode-tag" style="background: var(--g); color: #fff"
+                  >⭐ Recommended</span
+                >
+              </div>
+              <span class="mode-arr">›</span>
+            </div>
+            <div class="mode-card" onclick="startGame(20)">
+              <div class="mode-ico" style="background: var(--al)">
+                <svg class="ico" style="color: var(--am)">
+                  <use href="#ic-dumbbell" />
+                </svg>
+              </div>
+              <div class="mode-info">
+                <h3>Marathon</h3>
+                <p>20 questions · Full coverage · Serious learners</p>
+                <span
+                  class="mode-tag"
+                  style="background: var(--al); color: var(--am)"
+                  >~8 mins</span
+                >
+              </div>
+              <span class="mode-arr">›</span>
+            </div>
+            <div class="mode-card" onclick="startGame(35)">
+              <div class="mode-ico" style="background: var(--rl)">
+                <svg class="ico" style="color: var(--rd)">
+                  <use href="#ic-fire" />
+                </svg>
+              </div>
+              <div class="mode-info">
+                <h3>Full Challenge</h3>
+                <p>All 35 questions · Ultimate mastery test</p>
+                <span
+                  class="mode-tag"
+                  style="background: var(--rl); color: var(--rd)"
+                  >~15 mins</span
+                >
+              </div>
+              <span class="mode-arr">›</span>
+            </div>
+          </div>
+          <div class="sh">How It Works</div>
+          <div class="how-card">
+            <div class="how-row">
+              <div class="how-ico" style="background: var(--gl)">
+                <svg class="ico" style="color: var(--g)">
+                  <use href="#ic-timer" />
+                </svg>
+              </div>
+              <div class="how-info">
+                <h4>20 seconds per question</h4>
+                <p>Answer faster to earn more time bonus points</p>
+              </div>
+            </div>
+            <div class="how-row">
+              <div class="how-ico" style="background: var(--al)">
+                <svg class="ico" style="color: var(--am)">
+                  <use href="#ic-fire" />
+                </svg>
+              </div>
+              <div class="how-info">
+                <h4>Build a streak 🔥</h4>
+                <p>3+ correct in a row earns a 60 pt streak bonus</p>
+              </div>
+            </div>
+            <div class="how-row">
+              <div class="how-ico" style="background: var(--bll)">
+                <svg class="ico" style="color: var(--bl)">
+                  <use href="#ic-life" />
+                </svg>
+              </div>
+              <div class="how-info">
+                <h4>3 lifelines available</h4>
+                <p>50/50 · Hint · Skip — each usable once per game</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME -->
+        <div id="s-game">
+          <div id="g-load" class="game-load" aria-live="polite">
+            <div class="spinner" aria-hidden="true"></div>
+            <p id="g-load-msg">Preparing your quiz…</p>
+            <p id="g-load-sub" class="sub" style="display: none"></p>
+          </div>
+          <div class="game-top">
+            <div style="display: flex; gap: 8px; align-items: center">
+              <div class="score-pill">
+                <svg class="ico" style="color: var(--g)">
+                  <use href="#ic-star" /></svg
+                ><span id="g-score">0</span>
+              </div>
+              <span style="font-size: 13px; color: var(--t2); font-weight: 600"
+                ><strong id="g-qn" style="color: var(--t1)">1</strong>/<span
+                  id="g-tot"
+                  >15</span
+                ></span
+              >
+              <div class="streak-pill" id="g-streak" style="display: none">
+                <svg style="width: 13px; height: 13px; color: #d97706">
+                  <use href="#ic-fire" /></svg
+                ><span id="g-snum"></span>
+              </div>
+            </div>
+            <div class="timer-ring" id="g-timer">
+              <span id="g-tnum">20</span>
+            </div>
+          </div>
+          <div class="pbar-wrap">
+            <div class="pbar-fill" id="g-pbar" style="width: 0%"></div>
+          </div>
+          <div class="qdots" id="g-dots"></div>
+          <div>
+            <span class="cat-tag" id="g-cat"></span
+            ><span class="diff-tag" id="g-diff"></span>
+          </div>
+          <div class="q-card"><p class="q-text" id="g-q"></p></div>
+          <div id="g-opts"></div>
+          <div class="lls">
+            <button class="ll" id="ll1" onclick="do5050()">
+              <svg class="ico" style="color: var(--g)">
+                <use href="#ic-cut" /></svg
+              >50/50
+            </button>
+            <button class="ll" id="ll2" onclick="doHint()">
+              <svg class="ico" style="color: var(--g)">
+                <use href="#ic-bulb" /></svg
+              >Hint
+            </button>
+            <button class="ll" id="ll3" onclick="doSkip()">
+              <svg class="ico" style="color: var(--g)">
+                <use href="#ic-skip" /></svg
+              >Skip
+            </button>
+          </div>
+          <div class="fb" id="g-fb"></div>
+        </div>
+
+        <!-- RESULT -->
+        <div id="s-result">
+          <div class="res-hero" id="r-hero">
+            <span class="trophy" id="r-emoji"></span>
+            <h2
+              style="
+                font-size: 22px;
+                font-weight: 800;
+                margin-bottom: 6px;
+                letter-spacing: -0.4px;
+              "
+              id="r-grade"
+            ></h2>
+            <p
+              style="font-size: 14px; color: var(--t2); font-weight: 500"
+              id="r-sub"
+            ></p>
+          </div>
+          <div class="res-grid">
+            <div class="res-card">
+              <div class="rv" id="r-score"></div>
+              <div class="rl">Score</div>
+            </div>
+            <div class="res-card">
+              <div class="rv" id="r-acc"></div>
+              <div class="rl">Accuracy</div>
+            </div>
+            <div class="res-card">
+              <div class="rv" id="r-stk"></div>
+              <div class="rl">Best Streak</div>
+            </div>
+            <div class="res-card">
+              <div class="rv" id="r-cor"></div>
+              <div class="rl">Correct</div>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom: 1rem" id="r-lb"></div>
+          <button
+            onclick="goTab('share')"
+            style="
+              width: 100%;
+              padding: 14px;
+              background: var(--gl);
+              border: 1.5px solid var(--g);
+              border-radius: 14px;
+              font-size: 15px;
+              font-weight: 700;
+              color: var(--gd);
+              cursor: pointer;
+              font-family: var(--font);
+              margin-bottom: 8px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 8px;
+            "
+          >
+            <svg style="width: 18px; height: 18px; color: var(--gd)">
+              <use href="#ic-share" /></svg
+            >View &amp; Share Score Card
+          </button>
+          <button class="btn-p" onclick="startGame(15)">🔁 Play Again</button>
+          <button class="btn-s" onclick="goHome()">← Back to Home</button>
+        </div>
+
+        <!-- SHARE CARD -->
+        <div id="s-share">
+          <div style="padding: 1.25rem 1rem 0">
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 1rem;
+              "
+            >
+              <button
+                onclick="goTab('play')"
+                style="
+                  background: none;
+                  border: none;
+                  cursor: pointer;
+                  color: var(--t2);
+                  font-size: 22px;
+                  padding: 0;
+                  line-height: 1;
+                "
+              >
+                ‹
+              </button>
+              <div>
+                <h2
+                  style="
+                    font-size: 20px;
+                    font-weight: 800;
+                    color: var(--t1);
+                    letter-spacing: -0.4px;
+                  "
+                >
+                  Score Card
+                </h2>
+                <p style="font-size: 13px; color: var(--t3); font-weight: 500">
+                  Edit your name, then download or share
+                </p>
+              </div>
+            </div>
+            <!-- Canvas -->
+            <div
+              style="
+                border-radius: 18px;
+                overflow: hidden;
+                border: 1px solid var(--bdr);
+                margin-bottom: 1rem;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+              "
+            >
+              <canvas
+                id="share-canvas"
+                style="width: 100%; display: block"
+              ></canvas>
+            </div>
+            <!-- Name editor -->
+            <div class="name-editor" id="name-editor">
+              <div class="ne-avatar">👤</div>
+              <div style="flex: 1">
+                <div class="ne-label">Your Name on Card</div>
+                <div class="ne-name" id="ne-display">You</div>
+                <input
+                  class="ne-input"
+                  id="ne-input"
+                  type="text"
+                  maxlength="30"
+                  placeholder="Enter your name..."
+                />
+              </div>
+              <div id="ne-view-btns">
+                <button
+                  onclick="startEditName()"
+                  style="
+                    padding: 7px 16px;
+                    background: var(--gl);
+                    border: 1.5px solid var(--g);
+                    border-radius: 9px;
+                    font-size: 13px;
+                    font-weight: 700;
+                    color: var(--gd);
+                    cursor: pointer;
+                    font-family: var(--font);
+                  "
+                >
+                  ✏️ Edit
+                </button>
+              </div>
+              <div id="ne-edit-btns" style="display: none; gap: 6px">
+                <button
+                  onclick="saveEditName()"
+                  style="
+                    padding: 7px 16px;
+                    background: var(--gd);
+                    border: none;
+                    border-radius: 9px;
+                    font-size: 13px;
+                    font-weight: 700;
+                    color: #fff;
+                    cursor: pointer;
+                    font-family: var(--font);
+                  "
+                >
+                  Save
+                </button>
+                <button
+                  onclick="cancelEditName()"
+                  style="
+                    padding: 7px 12px;
+                    background: var(--bg);
+                    border: none;
+                    border-radius: 9px;
+                    font-size: 13px;
+                    font-weight: 600;
+                    color: var(--t2);
+                    cursor: pointer;
+                    font-family: var(--font);
+                  "
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+            <!-- Chips -->
+            <div class="share-chips" id="share-chips"></div>
+            <!-- Buttons -->
+            <div class="btn-row">
+              <button class="btn-p" onclick="downloadCard()" id="btn-download">
+                ⬇️ Download
+              </button>
+              <button class="btn-s" onclick="shareCard()" id="btn-share">
+                📤 Share
+              </button>
+            </div>
+            <p
+              style="
+                font-size: 11px;
+                color: var(--t3);
+                text-align: center;
+                margin-top: 10px;
+                font-weight: 500;
+                padding-bottom: 1.5rem;
+              "
+            >
+              On mobile — Share sends the image directly to WhatsApp, Instagram
+              &amp; more
+            </p>
+          </div>
+        </div>
+
+        <!-- LEADERBOARD -->
+        <div class="scr" id="s-lb">
+          <div class="lb-header">
+            <svg class="ico" style="width: 30px; height: 30px; color: #d97706">
+              <use href="#ic-trophy" />
+            </svg>
+            <div>
+              <h2>Leaderboard</h2>
+              <p style="font-size: 12px; color: var(--t3); font-weight: 500">
+                Top players this week
+              </p>
+            </div>
+          </div>
+          <div class="podium" id="lb-pod"></div>
+          <div class="card" id="lb-list"></div>
+        </div>
+
+        <!-- PROFILE -->
+        <div class="scr" id="s-profile">
+          <div style="padding-top: 1.3rem">
+            <div class="profile-top">
+              <div class="big-avatar">
+                <svg class="ico" style="width: 40px; height: 40px; color: #fff">
+                  <use href="#ic-user" />
+                </svg>
+              </div>
+              <div class="profile-name">Investor</div>
+              <div class="grade-pill">
+                <svg style="width: 14px; height: 14px; color: #fff">
+                  <use href="#ic-medal" /></svg
+                ><span id="p-grade-lbl">Budding Investor</span>
+              </div>
+            </div>
+            <div class="p-grid">
+              <div class="p-card">
+                <svg class="pi" style="color: var(--g)">
+                  <use href="#ic-game" />
+                </svg>
+                <div class="pv" id="p-games">0</div>
+                <div class="pl">Games</div>
+              </div>
+              <div class="p-card">
+                <svg class="pi" style="color: #d97706">
+                  <use href="#ic-trophy" />
+                </svg>
+                <div class="pv" id="p-best">0</div>
+                <div class="pl">Best Score</div>
+              </div>
+              <div class="p-card">
+                <svg class="pi" style="color: var(--bl)">
+                  <use href="#ic-check" />
+                </svg>
+                <div class="pv">35+</div>
+                <div class="pl">Questions</div>
+              </div>
+              <div class="p-card">
+                <svg class="pi" style="color: var(--pu)">
+                  <use href="#ic-tags" />
+                </svg>
+                <div class="pv">9</div>
+                <div class="pl">Categories</div>
+              </div>
+            </div>
+            <div class="sh" style="padding: 0; margin-bottom: 12px">
+              Knowledge Progress
+            </div>
+            <div class="card" style="margin-bottom: 1rem">
+              <div id="p-bars"></div>
+            </div>
+            <button class="btn-p" onclick="startGame(15)">
+              🚀 Play to Improve
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- /shell -->
+
+      <nav id="nav">
+        <button class="nb on" id="nb-home" onclick="goTab('home')">
+          <svg class="ico" style="width: 22px; height: 22px">
+            <use href="#ic-home" /></svg
+          >Home
+        </button>
+        <button class="nb" id="nb-play" onclick="goTab('play')">
+          <svg class="ico" style="width: 22px; height: 22px">
+            <use href="#ic-play" /></svg
+          >Play
+        </button>
+        <button class="nb" id="nb-lb" onclick="goTab('lb')">
+          <svg class="ico" style="width: 22px; height: 22px">
+            <use href="#ic-trophy" /></svg
+          >Ranks
+        </button>
+        <button class="nb" id="nb-profile" onclick="goTab('profile')">
+          <svg class="ico" style="width: 22px; height: 22px">
+            <use href="#ic-user" /></svg
+          >Profile
+        </button>
+      </nav>
+    </div>
+
+    <div id="ibanner">
+      <svg style="width: 32px; height: 32px; color: #fff; flex-shrink: 0">
+        <use href="#ic-chart" />
+      </svg>
+      <div style="flex: 1">
+        <div class="ititle">Install FinanceIQ</div>
+        <div class="imsg" id="imsg">Add to your home screen</div>
+      </div>
+      <button
+        id="iclose"
+        onclick="document.getElementById('ibanner').classList.remove('on')"
+      >
+        ✕
+      </button>
+    </div>
+
+    <script>
+      const QUESTIONS = [
+        {
+          q: "What is the full form of NAV in mutual funds?",
+          opts: [
+            "Net Asset Value",
+            "Nominal Annual Value",
+            "Net Accrued Value",
+            "National Asset Vault",
+          ],
+          ans: 0,
+          cat: "Mutual Funds",
+          diff: "Easy",
+          hint: "It's the per-unit price of a fund.",
+        },
+        {
+          q: "Which regulator oversees mutual funds in India?",
+          opts: ["RBI", "IRDAI", "SEBI", "PFRDA"],
+          ans: 2,
+          cat: "Regulation",
+          diff: "Easy",
+          hint: "It also regulates the stock exchanges.",
+        },
+        {
+          q: "Minimum SIP amount in most Indian mutual funds?",
+          opts: ["₹100", "₹500", "₹1000", "₹5000"],
+          ans: 0,
+          cat: "SIP",
+          diff: "Easy",
+          hint: "SEBI reduced this to make investing accessible.",
+        },
+        {
+          q: "Which index tracks the top 50 companies on NSE?",
+          opts: ["BSE Sensex", "Nifty 50", "Nifty 100", "BSE 500"],
+          ans: 1,
+          cat: "Markets",
+          diff: "Easy",
+          hint: "The benchmark index of NSE.",
+        },
+        {
+          q: "What does ELSS stand for?",
+          opts: [
+            "Equity Linked Savings Scheme",
+            "Exchange Listed Stock System",
+            "Equity Liquidity Support Scheme",
+            "Earnings Linked Security Standard",
+          ],
+          ans: 0,
+          cat: "Tax & Funds",
+          diff: "Easy",
+          hint: "It offers tax benefits under Section 80C.",
+        },
+        {
+          q: "Lock-in period for ELSS funds?",
+          opts: ["1 year", "2 years", "3 years", "5 years"],
+          ans: 2,
+          cat: "Tax & Funds",
+          diff: "Medium",
+          hint: "Shortest lock-in among 80C instruments.",
+        },
+        {
+          q: "HDFC Bank belongs to which Nifty sectoral index?",
+          opts: ["Nifty IT", "Nifty Bank", "Nifty FMCG", "Nifty Auto"],
+          ans: 1,
+          cat: "Sectors",
+          diff: "Easy",
+          hint: "India's largest private bank by market cap.",
+        },
+        {
+          q: "What is 'expense ratio' in a mutual fund?",
+          opts: [
+            "Fund manager's bonus",
+            "Annual fee to manage the fund",
+            "Brokerage on each trade",
+            "Entry load",
+          ],
+          ans: 1,
+          cat: "Mutual Funds",
+          diff: "Easy",
+          hint: "Lower means more returns stay with you.",
+        },
+        {
+          q: "Which fund invests only in government securities?",
+          opts: ["Liquid Fund", "Gilt Fund", "Hybrid Fund", "ELSS Fund"],
+          ans: 1,
+          cat: "Fund Types",
+          diff: "Medium",
+          hint: "It carries zero credit risk.",
+        },
+        {
+          q: "What does SIP stand for?",
+          opts: [
+            "Systematic Investment Plan",
+            "Stock Index Portfolio",
+            "Secured Interest Payment",
+            "Staged Investment Protocol",
+          ],
+          ans: 0,
+          cat: "SIP",
+          diff: "Easy",
+          hint: "The popular monthly investing method.",
+        },
+        {
+          q: "Nifty IT index primarily tracks companies from?",
+          opts: ["Mumbai", "Delhi", "Bengaluru & Hyderabad", "Chennai"],
+          ans: 2,
+          cat: "Sectors",
+          diff: "Easy",
+          hint: "India's Silicon Valley cluster.",
+        },
+        {
+          q: "Benchmark for Large Cap funds per SEBI?",
+          opts: [
+            "Nifty 50",
+            "Nifty Midcap 150",
+            "Nifty Smallcap 250",
+            "Nifty 500",
+          ],
+          ans: 0,
+          cat: "Fund Types",
+          diff: "Medium",
+          hint: "SEBI mandates large cap funds benchmark against this.",
+        },
+        {
+          q: "What is 'exit load' in mutual funds?",
+          opts: [
+            "Fee to enter a fund",
+            "Fee on redeeming before a set period",
+            "Tax on capital gains",
+            "Annual management charge",
+          ],
+          ans: 1,
+          cat: "Mutual Funds",
+          diff: "Easy",
+          hint: "It discourages early withdrawal.",
+        },
+        {
+          q: "Which pharma company is part of Nifty Pharma?",
+          opts: ["Dabur", "Sun Pharma", "Marico", "Pidilite"],
+          ans: 1,
+          cat: "Sectors",
+          diff: "Easy",
+          hint: "India's largest pharma company by revenue.",
+        },
+        {
+          q: "Full form of AMC in mutual funds?",
+          opts: [
+            "Asset Management Company",
+            "Annual Market Cap",
+            "Automated Money Controller",
+            "Accrued Market Credit",
+          ],
+          ans: 0,
+          cat: "Mutual Funds",
+          diff: "Easy",
+          hint: "Examples: HDFC AMC, SBI AMC.",
+        },
+        {
+          q: "Which mutual fund has no fixed maturity date?",
+          opts: [
+            "Closed-ended fund",
+            "Fixed Maturity Plan",
+            "Open-ended fund",
+            "Interval fund",
+          ],
+          ans: 2,
+          cat: "Fund Types",
+          diff: "Easy",
+          hint: "You can invest or redeem anytime.",
+        },
+        {
+          q: "Nifty Auto index includes which companies?",
+          opts: [
+            "Aviation",
+            "Automobile & Auto Components",
+            "Automation & AI",
+            "Auto Insurance",
+          ],
+          ans: 1,
+          cat: "Sectors",
+          diff: "Easy",
+          hint: "Think Maruti, Tata Motors, Bajaj Auto.",
+        },
+        {
+          q: "What does 'AUM' stand for in mutual funds?",
+          opts: [
+            "Average Unit Market",
+            "Assets Under Management",
+            "Annual Utility Margin",
+            "Accrued Unit Measure",
+          ],
+          ans: 1,
+          cat: "Mutual Funds",
+          diff: "Easy",
+          hint: "It measures the total fund size.",
+        },
+        {
+          q: "Which bank is NOT in Nifty PSU Bank index?",
+          opts: ["SBI", "Bank of Baroda", "Axis Bank", "Punjab National Bank"],
+          ans: 2,
+          cat: "Banking",
+          diff: "Medium",
+          hint: "This one is a private sector bank.",
+        },
+        {
+          q: "Full form of NFO?",
+          opts: [
+            "New Fund Offer",
+            "National Finance Order",
+            "Net Fund Outflow",
+            "Nifty Fund Option",
+          ],
+          ans: 0,
+          cat: "Mutual Funds",
+          diff: "Easy",
+          hint: "How AMCs launch new schemes.",
+        },
+        {
+          q: "Reliance Industries belongs to which sector index?",
+          opts: ["FMCG", "Energy & Oil & Gas", "IT", "Pharma"],
+          ans: 1,
+          cat: "Sectors",
+          diff: "Easy",
+          hint: "It runs India's largest refinery.",
+        },
+        {
+          q: "What is 'alpha' in fund performance?",
+          opts: [
+            "Market return",
+            "Risk-free rate",
+            "Excess return over benchmark",
+            "Volatility measure",
+          ],
+          ans: 2,
+          cat: "Investing",
+          diff: "Hard",
+          hint: "Positive means the fund outperformed.",
+        },
+        {
+          q: "SEBI divides equity funds into how many categories?",
+          opts: ["3", "5", "7", "10"],
+          ans: 3,
+          cat: "Regulation",
+          diff: "Hard",
+          hint: "Includes Large, Mid, Small, Multi, Value, Contra...",
+        },
+        {
+          q: "Nifty FMCG index includes which company?",
+          opts: ["Infosys", "ITC", "ONGC", "L&T"],
+          ans: 1,
+          cat: "Sectors",
+          diff: "Easy",
+          hint: "One of India's largest cigarette & FMCG companies.",
+        },
+        {
+          q: "What is 'beta' in stock/fund analysis?",
+          opts: [
+            "Dividend yield",
+            "Volatility vs market",
+            "Fund manager's rating",
+            "P/E ratio",
+          ],
+          ans: 1,
+          cat: "Investing",
+          diff: "Hard",
+          hint: "Beta > 1 means more volatile than the market.",
+        },
+        {
+          q: "Largest stock exchange in India by volume?",
+          opts: ["BSE", "NSE", "MCX", "NCDEX"],
+          ans: 1,
+          cat: "Markets",
+          diff: "Easy",
+          hint: "Home of the Nifty 50 index.",
+        },
+        {
+          q: "What does 'direct plan' mean in a mutual fund?",
+          opts: [
+            "Invests in direct equity",
+            "No distributor commission",
+            "Online-only fund",
+            "Index-tracking fund",
+          ],
+          ans: 1,
+          cat: "Mutual Funds",
+          diff: "Medium",
+          hint: "Lower expense ratio than regular plans.",
+        },
+        {
+          q: "Which Nifty index tracks infrastructure companies?",
+          opts: ["Nifty Infra", "Nifty Realty", "Nifty Metal", "Nifty Energy"],
+          ans: 0,
+          cat: "Sectors",
+          diff: "Medium",
+          hint: "L&T, Power Grid, NTPC are top constituents.",
+        },
+        {
+          q: "Sensex tracks top how many companies on BSE?",
+          opts: ["100", "30", "50", "500"],
+          ans: 1,
+          cat: "Markets",
+          diff: "Easy",
+          hint: "The flagship index of Bombay Stock Exchange.",
+        },
+        {
+          q: "Best fund type for parking money 1–3 months?",
+          opts: ["Equity Midcap Fund", "ELSS Fund", "Liquid Fund", "Gilt Fund"],
+          ans: 2,
+          cat: "Fund Types",
+          diff: "Medium",
+          hint: "Invests in very short-term instruments.",
+        },
+        {
+          q: "What does the Sharpe Ratio measure?",
+          opts: [
+            "Absolute return",
+            "Risk-adjusted return",
+            "Fund's market cap",
+            "Dividend frequency",
+          ],
+          ans: 1,
+          cat: "Investing",
+          diff: "Hard",
+          hint: "Higher is better — accounts for risk taken.",
+        },
+        {
+          q: "SEBI category with no market cap restriction?",
+          opts: [
+            "Large Cap Fund",
+            "Flexi Cap Fund",
+            "Value Fund",
+            "Dividend Yield Fund",
+          ],
+          ans: 1,
+          cat: "Fund Types",
+          diff: "Hard",
+          hint: "No restriction on Large, Mid, or Small cap.",
+        },
+        {
+          q: "Which index tracks India's top IT companies?",
+          opts: ["Nifty Bank", "Nifty IT", "Nifty 100", "Nifty Next 50"],
+          ans: 1,
+          cat: "Sectors",
+          diff: "Easy",
+          hint: "Infosys, TCS, Wipro are key constituents.",
+        },
+        {
+          q: "What does 'sectoral fund' mean?",
+          opts: [
+            "Invests across all sectors",
+            "Invests in one specific sector",
+            "Invests in fixed income",
+            "Invests internationally",
+          ],
+          ans: 1,
+          cat: "Fund Types",
+          diff: "Medium",
+          hint: "E.g., a Banking fund or Pharma fund.",
+        },
+        {
+          q: "Indian equivalent of dollar-cost averaging?",
+          opts: [
+            "Lump sum investing",
+            "SIP",
+            "FD ladder",
+            "Dividend reinvestment",
+          ],
+          ans: 1,
+          cat: "SIP",
+          diff: "Medium",
+          hint: "Investing a fixed amount at regular intervals.",
+        },
+      ];
+
+      const CATS = {
+        "Mutual Funds": {
+          bg: "#e8f7f1",
+          text: "#0a3d2e",
+          dot: "#16a369",
+          icon: "ic-fund",
+        },
+        Regulation: {
+          bg: "#eff6ff",
+          text: "#1e3a8a",
+          dot: "#2563eb",
+          icon: "ic-scale",
+        },
+        SIP: {
+          bg: "#f5f3ff",
+          text: "#4c1d95",
+          dot: "#7c3aed",
+          icon: "ic-calendar",
+        },
+        Markets: {
+          bg: "#fef3c7",
+          text: "#78350f",
+          dot: "#d97706",
+          icon: "ic-trend",
+        },
+        "Tax & Funds": {
+          bg: "#fee2e2",
+          text: "#7f1d1d",
+          dot: "#dc2626",
+          icon: "ic-tax",
+        },
+        Sectors: {
+          bg: "#f0fdf4",
+          text: "#14532d",
+          dot: "#16a34a",
+          icon: "ic-building",
+        },
+        "Fund Types": {
+          bg: "#fdf2f8",
+          text: "#701a75",
+          dot: "#a21caf",
+          icon: "ic-variation",
+        },
+        Banking: {
+          bg: "#fff7ed",
+          text: "#7c2d12",
+          dot: "#ea580c",
+          icon: "ic-bank",
+        },
+        Investing: {
+          bg: "#f5f3ff",
+          text: "#4c1d95",
+          dot: "#7c3aed",
+          icon: "ic-invest",
+        },
+      };
+      const DC = { Easy: "#16a369", Medium: "#d97706", Hard: "#dc2626" };
+      const LB_MOCK = [
+        { name: "Riya S.", score: 2840, acc: "93%" },
+        { name: "Arjun M.", score: 2620, acc: "87%" },
+        { name: "Priya K.", score: 2390, acc: "80%" },
+        { name: "Dev T.", score: 2100, acc: "73%" },
+        { name: "Meera R.", score: 1850, acc: "67%" },
+      ];
+      const CAT_PROG = {
+        Sectors: 82,
+        "Mutual Funds": 74,
+        SIP: 68,
+        Markets: 91,
+        Banking: 55,
+        Investing: 48,
+        Regulation: 63,
+        "Tax & Funds": 57,
+        "Fund Types": 70,
+      };
+      const CAT_COUNT = {
+        "Mutual Funds": 9,
+        Regulation: 3,
+        SIP: 3,
+        Markets: 4,
+        "Tax & Funds": 2,
+        Sectors: 9,
+        "Fund Types": 7,
+        Banking: 1,
+        Investing: 3,
+      };
+
+      let G = {
+        questions: [],
+        qi: 0,
+        score: 0,
+        streak: 0,
+        ms: 0,
+        results: [],
+        sel: null,
+        tl: 20,
+        u50: false,
+        uh: false,
+        us: false,
+        hidden: [],
+        games: 0,
+        best: 0,
+        timer: null,
+      };
+      let SD = {
+        name: "You",
+        score: 0,
+        correct: 0,
+        total: 0,
+        accuracy: 0,
+        streak: 0,
+        grade: "Budding Investor",
+        mode: "Standard",
+        date: "",
+        badges: [],
+      };
+      let _prevName = "";
+
+      const $ = (id) => document.getElementById(id);
+      const sf = (a) => [...a].sort(() => Math.random() - 0.5);
+      function svgUse(id, size, color) {
+        return `<svg style="width:${size || 16}px;height:${size || 16}px;color:${color || "currentColor"}"><use href="#${id}"/></svg>`;
+      }
+
+      function grade(p) {
+        if (p >= 90)
+          return {
+            label: "Market Wizard",
+            emoji: "🏆",
+            color: "#16a369",
+            bg: "#e8f7f1",
+          };
+        if (p >= 70)
+          return {
+            label: "Fund Expert",
+            emoji: "⭐",
+            color: "#2563eb",
+            bg: "#eff6ff",
+          };
+        if (p >= 50)
+          return {
+            label: "Budding Investor",
+            emoji: "📈",
+            color: "#d97706",
+            bg: "#fef3c7",
+          };
+        return {
+          label: "Keep Learning",
+          emoji: "📚",
+          color: "#dc2626",
+          bg: "#fee2e2",
+        };
+      }
+
+      // ── TAB SWITCHING ──
+      function goTab(t) {
+        ["s-home", "s-play", "s-lb", "s-profile", "s-share"].forEach((id) => {
+          const el = $(id);
+          if (el) {
+            el.classList.remove("on");
+            el.style.display = "none";
+          }
+        });
+        $("s-game").classList.remove("on");
+        $("s-game").style.display = "none";
+        $("s-result").classList.remove("on");
+        $("s-result").style.display = "none";
+        ["nb-home", "nb-play", "nb-lb", "nb-profile"].forEach((id) =>
+          $(id).classList.remove("on"),
+        );
+
+        if (t === "home") {
+          $("s-home").style.display = "block";
+          $("s-home").classList.add("on");
+          $("nb-home").classList.add("on");
+        } else if (t === "play") {
+          $("nb-play").classList.add("on");
+          if (G.questions.length && G.qi < G.questions.length) {
+            $("s-game").style.display = "flex";
+            $("s-game").classList.add("on");
+          } else if (G.questions.length && G.qi >= G.questions.length) {
+            $("s-result").style.display = "block";
+            $("s-result").classList.add("on");
+          } else {
+            $("s-play").style.display = "block";
+            $("s-play").classList.add("on");
+          }
+        } else if (t === "lb") {
+          $("s-lb").style.display = "block";
+          $("s-lb").classList.add("on");
+          $("nb-lb").classList.add("on");
+        } else if (t === "profile") {
+          $("s-profile").style.display = "block";
+          $("s-profile").classList.add("on");
+          $("nb-profile").classList.add("on");
+        } else if (t === "share") {
+          $("s-share").style.display = "block";
+          $("s-share").classList.add("on");
+          $("nb-play").classList.add("on");
+          drawShareCard();
+        }
+        $("shell").scrollTop = 0;
+      }
+
+      let _quizFetchAbort = null;
+      const FINANCEIQ_API_BASE =
+        typeof window.FINANCEIQ_API_BASE === "string"
+          ? window.FINANCEIQ_API_BASE
+          : "";
+      const FINANCEIQ_USE_AI = window.FINANCEIQ_USE_AI !== false;
+
+      function setGameLoading(on, msg, sub) {
+        const el = $("g-load");
+        const m = $("g-load-msg");
+        const s = $("g-load-sub");
+        if (!el) return;
+        el.classList.toggle("on", !!on);
+        if (msg && m) m.textContent = msg;
+        if (s) {
+          if (sub) {
+            s.textContent = sub;
+            s.style.display = "block";
+          } else {
+            s.textContent = "";
+            s.style.display = "none";
+          }
+        }
+      }
+
+      function normalizeClientQuestions(raw, maxCount) {
+        const allowedCat = Object.keys(CATS);
+        const allowedDiff = { Easy: 1, Medium: 1, Hard: 1 };
+        const out = [];
+        for (const row of raw) {
+          if (!row || typeof row.q !== "string") continue;
+          const q = row.q.trim();
+          if (q.length < 8) continue;
+          if (!Array.isArray(row.opts) || row.opts.length !== 4) continue;
+          const opts = row.opts.map((o) => String(o).trim()).filter(Boolean);
+          if (opts.length !== 4) continue;
+          const ans = parseInt(row.ans, 10);
+          if (Number.isNaN(ans) || ans < 0 || ans > 3) continue;
+          let cat = typeof row.cat === "string" ? row.cat.trim() : "";
+          if (!allowedCat.includes(cat)) cat = "Investing";
+          let diff = row.diff;
+          if (!allowedDiff[diff]) diff = "Medium";
+          const hint =
+            typeof row.hint === "string" && row.hint.trim()
+              ? row.hint.trim().slice(0, 220)
+              : "Think it through — one option fits best.";
+          out.push({ q, opts, ans, cat, diff, hint });
+          if (out.length >= maxCount) break;
+        }
+        return out.length === maxCount ? out : null;
+      }
+
+      async function fetchQuizFromApi(count) {
+        const base = FINANCEIQ_API_BASE.replace(/\/$/, "");
+        const url = `${base}/api/quiz`;
+        _quizFetchAbort?.abort();
+        _quizFetchAbort = new AbortController();
+        const r = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ count }),
+          signal: _quizFetchAbort.signal,
+        });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok) {
+          const err = new Error(data.error || "Request failed");
+          err.status = r.status;
+          err.code = data.code;
+          throw err;
+        }
+        const raw = data.questions;
+        if (!Array.isArray(raw) || !raw.length) return null;
+        return normalizeClientQuestions(raw, count);
+      }
+
+      function goHome() {
+        _quizFetchAbort?.abort();
+        setGameLoading(false);
+        G.questions = [];
+        goTab("home");
+      }
+
+      // ── GAME ──
+      async function startGame(n) {
+        clearInterval(G.timer);
+        const targetN = Math.min(n, 50);
+
+        ["nb-home", "nb-play", "nb-lb", "nb-profile"].forEach((id) =>
+          $(id).classList.remove("on"),
+        );
+        $("nb-play").classList.add("on");
+        ["s-home", "s-play", "s-lb", "s-profile", "s-share"].forEach((id) => {
+          const el = $(id);
+          if (el) {
+            el.classList.remove("on");
+            el.style.display = "none";
+          }
+        });
+        $("s-result").classList.remove("on");
+        $("s-result").style.display = "none";
+        $("s-game").style.display = "flex";
+        $("s-game").classList.add("on");
+
+        setGameLoading(true, "Generating fresh questions…", "");
+        $("ll1").disabled = true;
+        $("ll2").disabled = true;
+        $("ll3").disabled = true;
+
+        let questions = null;
+        let fallbackMsg = "";
+
+        try {
+          if (FINANCEIQ_USE_AI) {
+            questions = await fetchQuizFromApi(targetN);
+          }
+        } catch (e) {
+          if (e.name === "AbortError") return;
+          if (e.status === 429 || e.code === "RATE_LIMIT") {
+            fallbackMsg =
+              "Too many AI quiz requests — using the built-in question set.";
+          } else if (e.status === 503 || e.code === "NO_KEY") {
+            fallbackMsg =
+              "AI quiz is not configured — using the built-in question set.";
+          } else {
+            fallbackMsg =
+              "Could not reach the quiz server — using the built-in question set.";
+          }
+        }
+
+        if (!questions || questions.length < targetN) {
+          const need = targetN;
+          const pool = sf(QUESTIONS);
+          const built = [];
+          const used = new Set();
+          if (questions && questions.length) {
+            for (const q of questions) {
+              built.push(q);
+              used.add(q.q);
+            }
+          }
+          for (const q of pool) {
+            if (used.has(q.q)) continue;
+            built.push(q);
+            used.add(q.q);
+            if (built.length >= need) break;
+          }
+          questions = built.slice(0, Math.min(need, QUESTIONS.length));
+          if (!fallbackMsg && FINANCEIQ_USE_AI) {
+            fallbackMsg = "Using the built-in question set.";
+          }
+        }
+
+        G = {
+          ...G,
+          questions,
+          qi: 0,
+          score: 0,
+          streak: 0,
+          ms: 0,
+          results: [],
+          sel: null,
+          tl: 20,
+          u50: false,
+          uh: false,
+          us: false,
+          hidden: [],
+        };
+
+        setGameLoading(false);
+        $("ll1").disabled = false;
+        $("ll2").disabled = false;
+        $("ll3").disabled = false;
+        const fb = $("g-fb");
+        if (fb) {
+          fb.className = "fb";
+          fb.innerHTML = "";
+        }
+        renderQ();
+        if (fallbackMsg) setFb("fh", "ℹ️ " + fallbackMsg);
+      }
+
+      function renderQ() {
+        const { questions, qi, score, streak, results } = G,
+          q = questions[qi];
+        $("g-score").textContent = score;
+        $("g-qn").textContent = qi + 1;
+        $("g-tot").textContent = questions.length;
+        $("g-pbar").style.width = (qi / questions.length) * 100 + "%";
+        if (streak >= 2) {
+          $("g-streak").style.display = "flex";
+          $("g-snum").textContent = streak + "x";
+        } else $("g-streak").style.display = "none";
+        const dotsEl = $("g-dots");
+        dotsEl.innerHTML = "";
+        questions.forEach((_, i) => {
+          const d = document.createElement("div");
+          d.className =
+            "qdot" +
+            (i < results.length ? " " + results[i] : i === qi ? " cur" : "");
+          dotsEl.appendChild(d);
+        });
+        const c = CATS[q.cat] || {
+          bg: "#eee",
+          text: "#333",
+          dot: "#888",
+          icon: "ic-star",
+        };
+        const ct = $("g-cat");
+        ct.style.cssText = `background:${c.bg};color:${c.text};display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;margin-bottom:.65rem;letter-spacing:.02em`;
+        ct.innerHTML = `${svgUse(c.icon, 12, c.dot)}${q.cat}`;
+        $("g-diff").textContent = q.diff;
+        $("g-diff").style.color = DC[q.diff] || "#888";
+        $("g-q").textContent = q.q;
+        const ow = $("g-opts");
+        ow.innerHTML = "";
+        q.opts.forEach((opt, i) => {
+          const b = document.createElement("button");
+          b.className = "opt" + (G.hidden.includes(i) ? " oh" : "");
+          b.disabled = G.hidden.includes(i);
+          b.innerHTML = `<div class="opt-lbl">${["A", "B", "C", "D"][i]}</div><span style="line-height:1.45;font-weight:500">${opt}</span>`;
+          b.onclick = () => pick(i);
+          ow.appendChild(b);
+        });
+        $("g-fb").className = "fb";
+        $("g-fb").innerHTML = "";
+        G.sel = null;
+        G.tl = 20;
+        updateTimer();
+        clearInterval(G.timer);
+        G.timer = setInterval(tick, 1000);
+      }
+
+      function tick() {
+        G.tl--;
+        updateTimer();
+        if (G.tl <= 0) {
+          clearInterval(G.timer);
+          const q = G.questions[G.qi];
+          setFb("fw", `⏰ Time's up! Answer: ${q.opts[q.ans]}`);
+          revealAns(-1);
+          G.streak = 0;
+          advance("t", 0);
+        }
+      }
+      function updateTimer() {
+        const t = G.tl,
+          color = t > 12 ? "#16a369" : t > 6 ? "#d97706" : "#dc2626";
+        $("g-tnum").textContent = t;
+        $("g-timer").style.borderColor = color;
+        $("g-timer").style.color = color;
+      }
+      function pick(i) {
+        if (G.sel !== null) return;
+        clearInterval(G.timer);
+        G.sel = i;
+        const q = G.questions[G.qi],
+          ok = i === q.ans;
+        revealAns(i);
+        if (ok) {
+          const tb = Math.round(G.tl * 6),
+            sb = G.streak >= 2 ? 60 : 0,
+            pts = 120 + tb + sb;
+          G.streak++;
+          G.ms = Math.max(G.ms, G.streak);
+          setFb(
+            "fc",
+            `✅ Correct! +${pts} pts${sb ? " · 🔥 streak bonus!" : ""}`,
+          );
+          advance("c", pts);
+        } else {
+          G.streak = 0;
+          setFb("fw", `❌ Wrong! Answer: ${q.opts[q.ans]}`);
+          advance("w", 0);
+        }
+      }
+      function revealAns(picked) {
+        const q = G.questions[G.qi];
+        document.querySelectorAll(".opt").forEach((b, i) => {
+          b.disabled = true;
+          if (i === q.ans) b.classList.add("oc");
+          else if (i === picked) b.classList.add("ow");
+        });
+      }
+      function setFb(cls, msg) {
+        $("g-fb").className = "fb " + cls;
+        $("g-fb").innerHTML = msg;
+      }
+      function advance(res, pts) {
+        G.results.push(res);
+        G.score += pts;
+        setTimeout(() => {
+          G.qi++;
+          if (G.qi >= G.questions.length) {
+            showResult();
+            return;
+          }
+          renderQ();
+        }, 1500);
+      }
+      function do5050() {
+        if (G.u50 || G.sel !== null) return;
+        G.u50 = true;
+        $("ll1").disabled = true;
+        const q = G.questions[G.qi];
+        let rm = [];
+        for (let i = 0; i < 4 && rm.length < 2; i++)
+          if (i !== q.ans) rm.push(i);
+        G.hidden = rm;
+        document.querySelectorAll(".opt").forEach((b, i) => {
+          if (rm.includes(i)) {
+            b.classList.add("oh");
+            b.disabled = true;
+          }
+        });
+        setFb("fh", "✂️ Two wrong answers removed!");
+      }
+      function doHint() {
+        if (G.uh || G.sel !== null) return;
+        G.uh = true;
+        $("ll2").disabled = true;
+        setFb("fh", "💡 Hint: " + G.questions[G.qi].hint);
+      }
+      function doSkip() {
+        if (G.us || G.sel !== null) return;
+        G.us = true;
+        $("ll3").disabled = true;
+        clearInterval(G.timer);
+        G.sel = -1;
+        setFb("fh", "⏭️ Skipped — no penalty!");
+        advance("s", 0);
+      }
+
+      // ── RESULT ──
+      function showResult() {
+        clearInterval(G.timer);
+        G.games++;
+        G.best = Math.max(G.best, G.score);
+        ["h-games", "p-games"].forEach((id) => ($(id).textContent = G.games));
+        ["h-best", "p-best", "hbest"].forEach(
+          (id) => ($(id).textContent = G.best),
+        );
+        $("hgames").textContent = G.games;
+        $("h-streak").textContent = G.ms + "x";
+        const correct = G.results.filter((r) => r === "c").length,
+          pct = Math.round((correct / G.questions.length) * 100),
+          g = grade(pct);
+        $("s-game").style.display = "none";
+        $("s-game").classList.remove("on");
+        $("s-result").style.display = "block";
+        $("s-result").classList.add("on");
+        const rh = $("r-hero");
+        rh.style.cssText = `border-radius:22px;padding:1.6rem;text-align:center;margin-bottom:1.1rem;background:${g.bg};border:2px solid ${g.color}`;
+        $("r-emoji").textContent = g.emoji;
+        $("r-grade").style.color = g.color;
+        $("r-grade").textContent = g.label;
+        $("r-sub").textContent =
+          `${correct} of ${G.questions.length} correct · ${pct}% accuracy`;
+        $("r-score").textContent = G.score;
+        $("r-acc").textContent = pct + "%";
+        $("r-stk").textContent = G.ms + "x";
+        $("r-cor").textContent = correct + "/" + G.questions.length;
+        const lb = [
+          ...LB_MOCK,
+          { name: "You", score: G.score, acc: pct + "%" },
+        ].sort((a, b) => b.score - a.score);
+        const rlb = $("r-lb");
+        rlb.innerHTML =
+          '<div class="sh" style="padding:0;margin-bottom:10px">Leaderboard</div>';
+        lb.forEach((r, i) => {
+          const you = r.name === "You";
+          rlb.innerHTML += `<div class="lb-row${you ? " you" : ""}"><div class="lb-rank${you ? " you" : ""}">${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : i + 1}</div><div class="lb-info"><div class="lb-name" style="${you ? "font-weight:700;color:var(--gd)" : ""}">${r.name}</div><div class="lb-acc">${r.acc}</div></div><div class="lb-pts" style="${you ? "color:var(--gd)" : ""}">${r.score}</div></div>`;
+        });
+        buildLB(lb);
+        buildPodium(lb);
+        const modes = [10, 15, 20, 35],
+          mnames = ["Quick", "Standard", "Marathon", "Full Challenge"];
+        SD = {
+          name: SD.name,
+          score: G.score,
+          correct,
+          total: G.questions.length,
+          accuracy: pct,
+          streak: G.ms,
+          grade: g.label,
+          mode: mnames[modes.indexOf(G.questions.length)] || "Standard",
+          date: new Date().toLocaleDateString("en-IN", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          }),
+          badges: [],
+        };
+        $("shell").scrollTop = 0;
+      }
+
+      // ── LEADERBOARD / PODIUM ──
+      function buildLB(data) {
+        const el = $("lb-list");
+        el.innerHTML = "";
+        data.forEach((r, i) => {
+          const you = r.name === "You";
+          el.innerHTML += `<div class="lb-row${you ? " you" : ""}"><div class="lb-rank${you ? " you" : ""}">${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : i + 1}</div><div class="lb-info"><div class="lb-name" style="${you ? "font-weight:700;color:var(--gd)" : ""}">${r.name}</div><div class="lb-acc">Accuracy: ${r.acc}</div></div><div class="lb-pts" style="${you ? "color:var(--gd)" : ""}">${r.score}</div></div>`;
+        });
+      }
+      function buildPodium(data) {
+        const el = $("lb-pod");
+        el.innerHTML = "";
+        const order = [data[1], data[0], data[2]],
+          heights = [100, 130, 80],
+          medals = ["🥈", "🥇", "🥉"],
+          bgs = ["#eff6ff", "#fef3c7", "#fff7ed"],
+          colors = ["#2563eb", "#d97706", "#ea580c"];
+        order.forEach((r, pi) => {
+          if (!r) {
+            el.innerHTML += '<div style="flex:1"></div>';
+            return;
+          }
+          el.innerHTML += `<div class="pod-col"><div class="pod-avatar" style="background:${bgs[pi]};border-color:${colors[pi]};color:${colors[pi]}">${r.name.charAt(0)}</div><div class="pod-name">${r.name.split(" ")[0]}</div><div class="pod-score">${r.score}</div><div class="pod-bar" style="height:${heights[pi]}px;background:${bgs[pi]}">${medals[pi]}</div></div>`;
+        });
+      }
+
+      // ── HOME / PROFILE BUILDERS ──
+      function buildHomeCats() {
+        const el = $("home-cats");
+        el.innerHTML = "";
+        Object.entries(CATS).forEach(([cat, c]) => {
+          el.innerHTML += `<div class="cat-chip" style="background:${c.bg};color:${c.text}" onclick="startGame(15)">${svgUse(c.icon, 18, c.dot)}<span class="cat-label">${cat}</span><span class="cat-count">${CAT_COUNT[cat] || 0}Q</span></div>`;
+        });
+      }
+      function buildProfileBars() {
+        const el = $("p-bars");
+        el.innerHTML = "";
+        Object.entries(CATS).forEach(([cat, c]) => {
+          const w = CAT_PROG[cat] || 60;
+          el.innerHTML += `<div class="prog-row"><div class="prog-labels"><span style="font-size:12px;color:var(--t2);font-weight:600;display:flex;align-items:center;gap:6px">${svgUse(c.icon, 13, c.dot)}${cat}</span><span style="font-size:12px;font-weight:700;color:${c.dot}">${w}%</span></div><div class="prog-bar"><div class="prog-fill" style="width:${w}%;background:${c.dot}"></div></div></div>`;
+        });
+      }
+
+      // ── SHARE CARD ──
+      function srRR(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function drawShareCard() {
+        const canvas = $("share-canvas"),
+          d = SD;
+        const W = 900,
+          H = 460;
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext("2d");
+        const grades = {
+          "Market Wizard": { emoji: "🏆", color: "#16a369", bg: "#e8f7f1" },
+          "Fund Expert": { emoji: "⭐", color: "#2563eb", bg: "#eff6ff" },
+          "Budding Investor": { emoji: "📈", color: "#d97706", bg: "#fef3c7" },
+          "Keep Learning": { emoji: "📚", color: "#dc2626", bg: "#fee2e2" },
+        };
+        const g = grades[d.grade] || grades["Fund Expert"];
+        // BG
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, "#0a3d2e");
+        bg.addColorStop(0.6, "#0f5c42");
+        bg.addColorStop(1, "#1a5c40");
+        ctx.fillStyle = bg;
+        srRR(ctx, 0, 0, W, H, 24);
+        ctx.fill();
+        // Circles
+        ctx.save();
+        ctx.globalAlpha = 0.06;
+        ctx.fillStyle = "#fff";
+        ctx.beginPath();
+        ctx.arc(W - 60, 60, 130, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(W - 20, H - 40, 90, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(60, H - 60, 70, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        // Grid
+        ctx.save();
+        ctx.globalAlpha = 0.04;
+        ctx.strokeStyle = "#fff";
+        ctx.lineWidth = 1;
+        for (let x = 0; x < W; x += 60) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, H);
+          ctx.stroke();
+        }
+        ctx.restore();
+        // Brand
+        ctx.fillStyle = "rgba(255,255,255,0.12)";
+        srRR(ctx, 32, 28, 148, 36, 10);
+        ctx.fill();
+        ctx.fillStyle = "#7dd3b0";
+        ctx.font = "700 14px Inter,system-ui,sans-serif";
+        ctx.fillText("📊  FinanceIQ", 50, 51);
+        // Date
+        ctx.fillStyle = "rgba(255,255,255,0.45)";
+        ctx.font = "500 13px Inter,system-ui,sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText(d.date, W - 36, 51);
+        ctx.textAlign = "left";
+        // Grade
+        ctx.fillStyle = g.bg;
+        srRR(ctx, 32, 84, 168, 42, 12);
+        ctx.fill();
+        ctx.fillStyle = g.color;
+        ctx.font = "700 15px Inter,system-ui,sans-serif";
+        ctx.fillText(`${g.emoji}  ${d.grade}`, 50, 110);
+        // Name
+        ctx.fillStyle = "#fff";
+        ctx.font = "800 40px Inter,system-ui,sans-serif";
+        ctx.fillText(d.name || "Anonymous", 32, 178);
+        // Sub
+        ctx.fillStyle = "rgba(255,255,255,0.55)";
+        ctx.font = "500 15px Inter,system-ui,sans-serif";
+        ctx.fillText(`${d.mode} Mode  ·  India Finance Quiz`, 32, 206);
+        // Divider
+        ctx.fillStyle = "rgba(255,255,255,0.1)";
+        ctx.fillRect(32, 222, W - 64, 1);
+        // Score box
+        ctx.fillStyle = "rgba(255,255,255,0.08)";
+        srRR(ctx, 32, 238, 195, 115, 16);
+        ctx.fill();
+        ctx.fillStyle = "#7dd3b0";
+        ctx.font = "600 11px Inter,system-ui,sans-serif";
+        ctx.fillText("FINAL SCORE", 52, 263);
+        ctx.fillStyle = "#fff";
+        ctx.font = "800 56px Inter,system-ui,sans-serif";
+        ctx.fillText(d.score, 50, 326);
+        // Stat boxes
+        [
+          { label: "CORRECT", value: `${d.correct}/${d.total}` },
+          { label: "ACCURACY", value: `${d.accuracy}%` },
+          { label: "BEST STREAK", value: `${d.streak}x 🔥` },
+        ].forEach((s, i) => {
+          const sx = 248 + i * 196;
+          ctx.fillStyle = "rgba(255,255,255,0.08)";
+          srRR(ctx, sx, 238, 176, 115, 16);
+          ctx.fill();
+          ctx.fillStyle = "rgba(255,255,255,0.45)";
+          ctx.font = "600 11px Inter,system-ui,sans-serif";
+          ctx.fillText(s.label, sx + 18, 263);
+          ctx.fillStyle = "#fff";
+          ctx.font = "800 34px Inter,system-ui,sans-serif";
+          ctx.fillText(s.value, sx + 18, 322);
+        });
+        // Achievements
+        if (d.badges && d.badges.length) {
+          let bx = 32;
+          const by = 374;
+          ctx.fillStyle = "rgba(255,255,255,0.45)";
+          ctx.font = "600 11px Inter,system-ui,sans-serif";
+          ctx.fillText("ACHIEVEMENTS", bx, by);
+          d.badges.forEach((b) => {
+            const label = `🎖 ${b}`;
+            ctx.font = "600 13px Inter,system-ui,sans-serif";
+            const tw = ctx.measureText(label).width + 28;
+            ctx.fillStyle = "rgba(255,255,255,0.1)";
+            srRR(ctx, bx, by + 10, tw, 32, 10);
+            ctx.fill();
+            ctx.fillStyle = "#7dd3b0";
+            ctx.fillText(label, bx + 14, by + 31);
+            bx += tw + 12;
+          });
+        }
+        // Footer
+        ctx.fillStyle = "rgba(255,255,255,0.1)";
+        ctx.fillRect(32, H - 50, W - 64, 1);
+        ctx.fillStyle = "rgba(255,255,255,0.38)";
+        ctx.font = "500 12px Inter,system-ui,sans-serif";
+        ctx.fillText(
+          "Challenge me on FinanceIQ — India's #1 Finance Quiz App",
+          32,
+          H - 22,
+        );
+        ctx.textAlign = "right";
+        ctx.fillStyle = "rgba(255,255,255,0.22)";
+        ctx.fillText("financeiq.netlify.app", W - 36, H - 22);
+        ctx.textAlign = "left";
+        // Update chips
+        const chips = $("share-chips");
+        chips.innerHTML = "";
+        const g2 = grades[d.grade] || grades["Fund Expert"];
+        [
+          { label: "Score", val: d.score, bg: "var(--gl)", color: "var(--gd)" },
+          {
+            label: "Accuracy",
+            val: `${d.accuracy}%`,
+            bg: "var(--bll)",
+            color: "var(--bl)",
+          },
+          {
+            label: "Grade",
+            val: `${g2.emoji} ${d.grade}`,
+            bg: "var(--al)",
+            color: "var(--am)",
+          },
+          {
+            label: "Streak",
+            val: `${d.streak}x 🔥`,
+            bg: "var(--rl)",
+            color: "var(--rd)",
+          },
+        ].forEach((c) => {
+          chips.innerHTML += `<div class="share-chip" style="background:${c.bg}"><div class="sc-l" style="color:${c.color}">${c.label}</div><div class="sc-v" style="color:${c.color}">${c.val}</div></div>`;
+        });
+        // Sync display name
+        $("ne-display").textContent = d.name;
+      }
+
+      function startEditName() {
+        _prevName = SD.name;
+        $("ne-display").style.display = "none";
+        $("ne-input").style.display = "block";
+        $("ne-input").value = SD.name;
+        $("ne-input").focus();
+        $("ne-view-btns").style.display = "none";
+        $("ne-edit-btns").style.display = "flex";
+        $("name-editor").classList.add("editing");
+        $("ne-input").onkeydown = (e) => {
+          if (e.key === "Enter") saveEditName();
+          if (e.key === "Escape") cancelEditName();
+        };
+      }
+      function saveEditName() {
+        SD.name = $("ne-input").value.trim() || "Anonymous";
+        $("ne-display").textContent = SD.name;
+        $("ne-display").style.display = "block";
+        $("ne-input").style.display = "none";
+        $("ne-view-btns").style.display = "block";
+        $("ne-edit-btns").style.display = "none";
+        $("name-editor").classList.remove("editing");
+        drawShareCard();
+      }
+      function cancelEditName() {
+        SD.name = _prevName;
+        $("ne-display").textContent = _prevName;
+        $("ne-display").style.display = "block";
+        $("ne-input").style.display = "none";
+        $("ne-view-btns").style.display = "block";
+        $("ne-edit-btns").style.display = "none";
+        $("name-editor").classList.remove("editing");
+      }
+      function downloadCard() {
+        const btn = $("btn-download"),
+          orig = btn.textContent;
+        const a = document.createElement("a");
+        a.download = `financeiq-${(SD.name || "score").replace(/\s+/g, "-").toLowerCase()}.png`;
+        a.href = $("share-canvas").toDataURL("image/png");
+        a.click();
+        btn.textContent = "✅ Downloaded!";
+        setTimeout(() => (btn.textContent = orig), 2500);
+      }
+      async function shareCard() {
+        const btn = $("btn-share"),
+          orig = btn.textContent;
+        btn.textContent = "⏳ Sharing...";
+        try {
+          const blob = await new Promise((res) =>
+            $("share-canvas").toBlob(res, "image/png"),
+          );
+          const file = new File([blob], "financeiq-score.png", {
+            type: "image/png",
+          });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: "My FinanceIQ Score",
+              text: `I scored ${SD.score} pts as ${SD.grade} on FinanceIQ! 🏆 Can you beat me?`,
+            });
+          } else if (navigator.share) {
+            await navigator.share({
+              title: "My FinanceIQ Score",
+              text: `I scored ${SD.score} pts on FinanceIQ! 🏆`,
+              url: "https://financeiq.netlify.app",
+            });
+          } else {
+            downloadCard();
+          }
+        } catch (e) {}
+        btn.textContent = orig;
+      }
+
+      // ── INSTALL ──
+      function getInstallMsg() {
+        const ua = navigator.userAgent;
+        if (/iPhone|iPad|iPod/i.test(ua))
+          return 'Tap Share ⬆ in Safari → "Add to Home Screen"';
+        if (/SamsungBrowser/i.test(ua))
+          return 'Tap ⋮ → "Add page to" → "Home screen"';
+        if (/Firefox/i.test(ua))
+          return 'Tap ⋮ → "Install" or "Add to Home Screen"';
+        return 'Tap ⋮ in Chrome → "Add to Home Screen"';
+      }
+      setTimeout(() => {
+        if (
+          window.navigator.standalone ||
+          window.matchMedia("(display-mode:standalone)").matches
+        )
+          return;
+        $("imsg").textContent = getInstallMsg();
+        $("ibanner").classList.add("on");
+      }, 3500);
+      window.addEventListener("appinstalled", () =>
+        $("ibanner").classList.remove("on"),
+      );
+
+      // ── INIT ──
+      buildHomeCats();
+      buildProfileBars();
+      const lbInit = [...LB_MOCK].sort((a, b) => b.score - a.score);
+      buildLB(lbInit);
+      buildPodium(lbInit);
+    </script>
+  </body>
+</html>

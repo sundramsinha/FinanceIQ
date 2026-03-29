@@ -1,0 +1,25 @@
+{
+  "name": "FinanceIQ — India Markets Quiz",
+  "short_name": "FinanceIQ",
+  "description": "India Finance & Stock Market Quiz App",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#085041",
+  "theme_color": "#085041",
+  "icons": [
+    {
+      "src": "https://img.icons8.com/fluency/192/combo-chart.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://img.icons8.com/fluency/512/combo-chart.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["education", "finance", "games"],
+  "screenshots": [],
+  "prefer_related_applications": false
+}
